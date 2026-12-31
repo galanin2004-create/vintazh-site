@@ -21,7 +21,7 @@ export default function JournalPage() {
       {groups.map((group) => <section id={group.id} className="section section--tight journalGroup" key={group.id}>
         <h2>{group.label}</h2><div className="journalGrid">
         {group.articles.map((article) => <article className={article.image ? "journalCard" : "journalCard journalCard--text"} key={article.slug}>
-          {article.image && <Link className="journalCard__visual" href={"/journal/" + article.slug}><img src={asset(article.image.src)} alt={article.image.alt} loading="lazy" /></Link>}
+          {article.image && <Link className="journalCard__visual" href={"/journal/" + article.slug}><img className="journalCard__backdrop" src={asset(article.image.src)} alt="" aria-hidden="true" loading="lazy" decoding="async" /><img className="journalCard__image" src={asset(article.image.src)} alt={article.image.alt} loading="lazy" decoding="async" /></Link>}
           <p className="rubric">{article.category}</p>
           <h3><Link href={"/journal/" + article.slug}>{article.title}</Link></h3>
           <p className="text">{article.description}</p>
