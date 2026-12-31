@@ -37,6 +37,7 @@ export default function CatalogPage() {
           <nav className="hero__actions" aria-label="Тематические подборки" style={{ marginBottom: 24 }}>
             {collections.map((entry) => <Link className="link" href={`/collections/${entry.slug}`} key={entry.slug}>{entry.title}</Link>)}
           </nav>
+          <p className="text" style={{ marginBottom: 24 }}>Как выбирать винтаж и на что смотреть перед покупкой: <Link className="link" href="/journal/">журнал галереи</Link>.</p>
           <CatalogView />
         </div>
       </section>

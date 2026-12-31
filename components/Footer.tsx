@@ -26,6 +26,7 @@ export default function Footer() {
                 {n.label}
               </Link>
             ))}
+            <Link href="/journal/">Журнал</Link>
           </div>
 
           <div className="footer__col">

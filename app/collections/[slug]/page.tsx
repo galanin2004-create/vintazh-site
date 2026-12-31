@@ -54,6 +54,8 @@ export default async function CollectionPage({ params }: Params) {
           <div className="head">
             <h2>Как выбрать вещь</h2>
             <p className="text">{collection.advice}</p>
+            {slug === "vintazhnye-zhilety" && <Link className="link" href="/journal/yaponskie-vintazhnye-zhilety/">Как подобрать японский винтажный жилет</Link>}
+            {slug === "vintazhnye-ukrasheniya" && <Link className="link" href="/journal/kak-vybrat-vintazhnye-broshi-i-zaponki/">Как выбрать брошь или запонки онлайн</Link>}
             <h2>Где посмотреть и как купить</h2>
             <p className="text">Галерея Галаниной: Владимир, {contacts.address}. Смотрите актуальные фото и условия покупки в карточке вещи. Подробности о визите и отправке по России — в разделе <Link href="/visit">«Визит и покупка»</Link>.</p>
             <p className="text">Если нужны дополнительные кадры или мерки, <a href={contacts.telegramHref} rel="noreferrer" target="_blank">напишите в Telegram</a>.</p>
