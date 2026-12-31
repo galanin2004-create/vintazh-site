@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { canonicalUrl } from "@/lib/site";
 import Link from "next/link";
 import { brand, contacts } from "@/lib/brand";
 import Reveal from "@/components/ui/Reveal";
 import { ArrowRight } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonicalUrl("/contacts") },
   title: "Контакты",
   description: `Адрес, часы работы, телефон и Telegram галереи «Винтаж»: ${brand.city}, ${contacts.address}.`,
 };

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { canonicalUrl } from "@/lib/site";
 import LegalDoc from "@/components/LegalDoc";
 import { privacy } from "@/lib/legal";
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonicalUrl("/privacy") },
   title: "Персональные данные",
   description: "Какие данные покупателей собирает галерея «Винтаж», зачем, кому передаёт и сколько хранит.",
 };

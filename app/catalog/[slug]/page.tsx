@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { items, itemBySlug } from "@/data/items";
-import { liveItems } from "@/lib/sold";
+import { liveItems, isSold } from "@/lib/sold";
+import { canonicalUrl, publicAssetUrl } from "@/lib/site";
 import { label } from "@/data/taxonomy";
 import { brand } from "@/lib/brand";
 import { ItemPrice, ItemActions } from "@/components/ItemBooking";
@@ -21,10 +22,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const item = itemBySlug(slug);
   if (!item) return { title: "Вещь не найдена" };
+  const url = canonicalUrl(`/catalog/${item.slug}`);
+  const description = isSold(item) ? `Продано. Архив галереи. ${item.story}` : item.story;
   return {
     title: item.title,
-    description: item.story,
-    openGraph: { title: `${item.title} · ${brand.name}`, description: item.story },
+    description,
+    alternates: { canonical: url },
+    openGraph: { url, title: `${item.title} · ${brand.name}`, description },
   };
 }
 
@@ -45,23 +49,58 @@ export default async function ItemPage({ params }: Params) {
     .slice(0, 4)
     .map((r) => r.item);
 
+  const url = canonicalUrl(`/catalog/${item.slug}`);
+  const sold = isSold(item);
+  // При нескольких кадрах предпочтительны дополнительные фотографии:
+  // первые кадры ряда вещей обработаны нейросетью, исходники видны ниже.
+  const photos = (item.photos ?? []).filter((src) => src.startsWith("/items/") || src.startsWith("/crm/"));
+  // Единственные оригинальные кадры съёмок 03.09/18.09.2026 и
+  // опубликованные фото из CRM (скрипт импорта лишь кадрирует их).
+  const documentedSinglePhotos = new Set([
+    "brosh-tri-lista-korall", "kostyum-vyazanyy-zhaket-yubka",
+    "pidzhak-zamshevaya-otdelka", "plate-kletka-terrakota",
+    "sarafan-len-kruzhevo", "sergi-kameya-profil", "sergi-kameya-roza", "sergi-zhemchug-biser",
+    "zhilet-bezhevyy-shirokaya-poloska", "zhilet-bordovyy-odnotonnyy",
+    "zhilet-kremovyy-uzkaya-poloska", "zhilet-seryy-uzor-bandana",
+    "zhilet-sherst-krasnaya-poloska", "zhilet-siniy-belaya-kletka",
+    "zhilet-siniy-kletka-ton-v-ton", "zhilet-siniy-melovaya-poloska", "zhilet-siniy-tonkaya-poloska",
+  ]);
+  const images = (photos.length > 1
+    ? photos.slice(1)
+    : documentedSinglePhotos.has(item.slug) || photos[0]?.startsWith("/crm/") ? photos : []
+  ).map(publicAssetUrl);
+  const condition = item.marks?.includes("Новое, с бирками")
+    ? "https://schema.org/NewCondition"
+    : item.condition === "Хорошее, со следами носки"
+      ? "https://schema.org/UsedCondition"
+      : undefined;
   const ld = {
     "@context": "https://schema.org",
     "@type": "Product",
+    "@id": `${url}#product`,
+    url,
     name: item.title,
-    description: item.story,
+    description: sold ? `Продано. Архив галереи. ${item.story}` : item.story,
+    category: label("kind", item.kind),
+    ...(images.length ? { image: images } : {}),
     ...(item.material ? { material: item.material } : {}),
+    ...(item.size ? { size: item.size } : {}),
     ...(item.number ? { sku: item.number } : {}),
-    brand: { "@type": "Brand", name: brand.full },
-    offers: {
-      "@type": "Offer",
-      // Без цены оферту с нулём не отдаём — поисковик покажет её как «0 ₽».
-      ...(item.price ? { price: item.price, priceCurrency: "RUB" } : {}),
-      availability: item.sold
-        ? "https://schema.org/SoldOut"
-        : "https://schema.org/InStock",
-      itemCondition: "https://schema.org/UsedCondition",
-    },
+    // Галерея — продавец, а не производитель оригинальной вещи.
+    ...(condition ? { itemCondition: condition } : {}),
+    // Продано: цена на странице скрыта, поэтому не публикуем скрытое
+    // предложение. Без цены тоже не создаём фиктивную оферту.
+    ...(!sold && typeof item.price === "number" && item.price > 0 ? {
+      offers: {
+        "@type": "Offer",
+        url,
+        price: item.price,
+        priceCurrency: "RUB",
+        availability: "https://schema.org/InStock",
+        seller: { "@id": `${canonicalUrl()}#gallery` },
+        ...(condition ? { itemCondition: condition } : {}),
+      },
+    } : {}),
   };
 
   const metaLine = `${label("country", item.country)} · ${label("kind", item.kind)}`;
@@ -177,7 +216,7 @@ export default async function ItemPage({ params }: Params) {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }}
       />
     </>
   );

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { canonicalUrl } from "@/lib/site";
 import Link from "next/link";
 import CatalogView from "@/components/CatalogView";
+import { collections } from "@/lib/collections";
 
 export const metadata: Metadata = {
-  title: "Каталог",
+  alternates: { canonical: canonicalUrl("/catalog") },
+  title: "Купить винтажную одежду, сумки и украшения",
   description:
-    "Винтажная одежда и аксессуары в единственном экземпляре. Фильтр по стране, эпохе и типу вещи.",
+    "Каталог галереи во Владимире: винтажная одежда, сумки, украшения и предметы интерьера в единственном экземпляре. Фильтры по стране и типу вещи.",
 };
 
 export default function CatalogPage() {
@@ -31,6 +34,9 @@ export default function CatalogPage() {
 
       <section className="section section--tight" style={{ paddingTop: 0 }}>
         <div className="shell">
+          <nav className="hero__actions" aria-label="Тематические подборки" style={{ marginBottom: 24 }}>
+            {collections.map((entry) => <Link className="link" href={`/collections/${entry.slug}`} key={entry.slug}>{entry.title}</Link>)}
+          </nav>
           <CatalogView />
         </div>
       </section>

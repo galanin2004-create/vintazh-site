@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalUrl } from "@/lib/site";
 import Link from "next/link";
 import { contacts, plural } from "@/lib/brand";
 import { soldItems } from "@/lib/sold";
@@ -6,6 +7,7 @@ import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonicalUrl("/sold") },
   title: "Уже куплено",
   description:
     "Вещи, которые нашли владельца: архив галереи винтажа во Владимире. Повтора не будет, но посмотреть можно.",

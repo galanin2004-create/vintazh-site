@@ -6,7 +6,7 @@ import CursorGlow from "@/components/ui/CursorGlow";
 import Metrika from "@/components/Metrika";
 import AvailabilityProvider from "@/components/AvailabilityProvider";
 import { brand, contacts } from "@/lib/brand";
-import { SITE } from "@/lib/site";
+import { SITE, canonicalUrl, publicAssetUrl } from "@/lib/site";
 import "./globals.css";
 import "./components.css";
 
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     default: `${brand.full} — винтажная одежда во Владимире`,
     template: `%s · ${brand.name}`,
   },
-  description: brand.formula,
+  description: "Галерея винтажной одежды, украшений, сумок и предметов интерьера во Владимире. Вещи в единственном экземпляре, фотографии, состав, цены и доставка по России.",
   keywords: [
     "винтаж",
     "винтажная одежда",
@@ -53,7 +53,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const ld = {
     "@context": "https://schema.org",
     "@type": "ClothingStore",
+    "@id": `${canonicalUrl()}#gallery`,
+    url: canonicalUrl(),
     name: brand.full,
+    image: publicAssetUrl("/hero-gallery.jpg"),
+    logo: publicAssetUrl("/logo-source.jpg"),
     description: brand.formula,
     telephone: contacts.phone,
     address: {

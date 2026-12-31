@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalUrl } from "@/lib/site";
 import Link from "next/link";
 import { brand, contacts, CTA, CTA_HOLD, HOLD_NOTE, PAY_NOTE } from "@/lib/brand";
 import { payEnabled } from "@/lib/pay";
@@ -6,6 +7,7 @@ import Reveal from "@/components/ui/Reveal";
 import { ArrowRight } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonicalUrl("/visit") },
   title: payEnabled ? "Визит и покупка" : "Визит и бронь",
   description: payEnabled
     ? "Как оплатить вещь на сайте, забрать её в галерее во Владимире или получить отправкой в другой город."

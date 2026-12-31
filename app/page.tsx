@@ -1,4 +1,6 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+import { canonicalUrl } from "@/lib/site";
 import { asset } from "@/lib/asset";
 import { brand, principles, contacts, CTA, CTA_HOLD, plural } from "@/lib/brand";
 import { payEnabled } from "@/lib/pay";
@@ -7,6 +9,10 @@ import { liveItems, soldItems } from "@/lib/sold";
 import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/ui/Reveal";
 import { ArrowRight, Wave } from "@/components/ui/Icons";
+
+export const metadata: Metadata = {
+  alternates: { canonical: canonicalUrl() },
+};
 
 export default function HomePage() {
   // Проданное на главную не выносим: его место — в «Уже куплено»
@@ -26,7 +32,7 @@ export default function HomePage() {
                 {brand.city} · галерея винтажа · {inStock} {plural(inStock)} в наличии
               </p>
               <h1>Галерея, а не магазин</h1>
-              <p className="hero__formula">{brand.formula}</p>
+              <p className="hero__formula">{brand.formula} Галерея во Владимире, {contacts.address}.</p>
               <div className="hero__actions">
                 <Link href="/catalog" className="btn btn--primary">
                   Смотреть вещи
@@ -143,20 +149,12 @@ export default function HomePage() {
             </Reveal>
 
             <div className="stories">
-              {[
-                {
-                  n: "Пример 01",
-                  t: "Кашемировое пальто, Милан, 1987. Куплено в бутике на Монтенаполеоне и носилось одной хозяйкой — подкладка и пуговицы родные.",
-                },
-                {
-                  n: "Пример 02",
-                  t: "Кожаная косуха, Германия, начало 90-х. Пришла из семейного архива в Дрездене: плотная кожа, разношенная по фигуре, латунная молния без замены.",
-                },
-              ].map((s, i) => (
-                <Reveal key={s.n} delay={i * 100}>
+              {fresh.slice(0, 2).map((item, i) => (
+                <Reveal key={item.slug} delay={i * 100}>
                   <div className="storyCard">
-                    <p className="rubric">{s.n}</p>
-                    <p className="storyCard__text">{s.t}</p>
+                    <p className="rubric">Вещь {String(i + 1).padStart(2, "0")}</p>
+                    <Link href={`/catalog/${item.slug}`} className="link">{item.title}</Link>
+                    <p className="storyCard__text">{item.story}</p>
                   </div>
                 </Reveal>
               ))}

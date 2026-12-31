@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalUrl } from "@/lib/site";
 import Link from "next/link";
 import { asset } from "@/lib/asset";
 import { brand, principles } from "@/lib/brand";
@@ -6,6 +7,7 @@ import Reveal from "@/components/ui/Reveal";
 import { ArrowRight } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonicalUrl("/about") },
   title: "О галерее",
   description:
     "Как устроена «Винтаж — Галерея Галаниной»: отбор, атрибуция и честный рассказ о каждой вещи.",
