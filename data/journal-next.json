@@ -48,7 +48,11 @@
       }
     ],
     "group": "Страны и детали",
-    "publishedAt": "2026-12-31"
+    "publishedAt": "2026-12-31",
+    "image": {
+      "src": "/items/sumka-comtesse-konskiy-volos/1.jpg",
+      "alt": "Чёрная сумка с золотистой пряжкой на витрине галереи"
+    }
   },
   {
     "slug": "kak-vybrat-vintazhnuyu-sumku",
@@ -105,7 +109,11 @@
       }
     ],
     "group": "Выбор вещей",
-    "publishedAt": "2026-12-31"
+    "publishedAt": "2026-12-31",
+    "image": {
+      "src": "/items/sumka-vyshivka-cvety-chernaya/1.jpg",
+      "alt": "Чёрная сумка petit point с вышитыми цветами и рамкой"
+    }
   },
   {
     "slug": "kak-opredelit-razmer-vintazhnoy-odezhdy",
@@ -161,7 +169,11 @@
       }
     ],
     "group": "Гид покупателя",
-    "publishedAt": "2026-12-31"
+    "publishedAt": "2026-12-31",
+    "image": {
+      "src": "/items/zhaket-tvid-sinyaya-kletka-evropa/1.jpg",
+      "alt": "Приталенный твидовый жакет в сине-зелёную клетку на манекене"
+    }
   },
   {
     "slug": "kak-vybrat-vintazhnoe-palto",
@@ -212,7 +224,11 @@
       }
     ],
     "group": "Выбор вещей",
-    "publishedAt": "2026-12-31"
+    "publishedAt": "2026-12-31",
+    "image": {
+      "src": "/items/palto-kozhanoe-anni-60/1.jpg",
+      "alt": "Карамельное кожаное пальто с поясом на манекене"
+    }
   },
   {
     "slug": "vintazhnye-pidzhaki-i-zhakety",
@@ -264,7 +280,11 @@
       }
     ],
     "group": "Выбор вещей",
-    "publishedAt": "2026-12-31"
+    "publishedAt": "2026-12-31",
+    "image": {
+      "src": "/items/zhaket-charisma-tvid-kletka/1.jpg",
+      "alt": "Твидовый жакет Charisma с круглым вырезом и металлическими пуговицами"
+    }
   },
   {
     "slug": "kak-vybrat-vintazhnoe-plate",
@@ -316,7 +336,11 @@
       }
     ],
     "group": "Выбор вещей",
-    "publishedAt": "2026-12-31"
+    "publishedAt": "2026-12-31",
+    "image": {
+      "src": "/items/sarafan-len-kruzhevo/1.jpg",
+      "alt": "Бежевый сарафан с ажурной кружевной вставкой среди платьев на вешалках"
+    }
   },
   {
     "slug": "vintazhnye-predmety-interera",
@@ -368,7 +392,11 @@
       }
     ],
     "group": "Выбор вещей",
-    "publishedAt": "2026-12-31"
+    "publishedAt": "2026-12-31",
+    "image": {
+      "src": "/items/zerkalo-neorokoko-florenciya/1.jpg",
+      "alt": "Овальное зеркало с рельефным растительным орнаментом рамы"
+    }
   },
   {
     "slug": "yaponskie-bisernye-sumki-i-klatchi",
@@ -420,7 +448,11 @@
       }
     ],
     "group": "Выбор вещей",
-    "publishedAt": "2026-12-31"
+    "publishedAt": "2026-12-31",
+    "image": {
+      "src": "/items/sumochka-biser-chernaya-ramka/3.jpg",
+      "alt": "Детали бисерного рисунка и стекляруса клатча Hakubotan"
+    }
   },
   {
     "slug": "italyanskie-vintazhnye-sumki-i-aksessuary",
@@ -532,7 +564,11 @@
       }
     ],
     "group": "Гид покупателя",
-    "publishedAt": "2026-12-31"
+    "publishedAt": "2026-12-31",
+    "image": {
+      "src": "/items/sumka-vyshivka-cvety-chernaya/2.jpg",
+      "alt": "Оборотная сторона вышитой сумки petit point, крупный план"
+    }
   },
   {
     "slug": "chto-sprosit-pered-pokupkoy-vintazha-onlayn",
@@ -589,7 +625,11 @@
       }
     ],
     "group": "Гид покупателя",
-    "publishedAt": "2026-12-31"
+    "publishedAt": "2026-12-31",
+    "image": {
+      "src": "/items/zhaket-charisma-tvid-kletka/6.jpg",
+      "alt": "Ярлык Charisma и подкладка твидового жакета"
+    }
   },
   {
     "slug": "kak-vybrat-vintazhnyy-portfel",
@@ -638,7 +678,11 @@
       }
     ],
     "group": "Выбор вещей",
-    "publishedAt": "2026-12-31"
+    "publishedAt": "2026-12-31",
+    "image": {
+      "src": "/items/portfel-francesco-molinary/5.jpg",
+      "alt": "Чёрный кожаный портфель с открытым клапаном и застёжкой"
+    }
   },
   {
     "slug": "broshi-klipsy-i-sergi-kak-nosit",
@@ -690,7 +734,11 @@
       }
     ],
     "group": "Выбор вещей",
-    "publishedAt": "2026-12-31"
+    "publishedAt": "2026-12-31",
+    "image": {
+      "src": "/items/brosh-ptica-filigran/1.jpg",
+      "alt": "Брошь в форме птицы с ажурными крыльями"
+    }
   },
   {
     "slug": "vintazhnye-vazy-kak-vybrat",
@@ -745,7 +793,11 @@
       }
     ],
     "group": "Выбор вещей",
-    "publishedAt": "2026-12-31"
+    "publishedAt": "2026-12-31",
+    "image": {
+      "src": "/items/vaza-latun-granenaya-chasha/1.jpg",
+      "alt": "Гранёная хрустальная чаша на декоративной латунной ножке"
+    }
   },
   {
     "slug": "frantsuzskie-vintazhnye-ukrasheniya-i-aksessuary",
@@ -799,8 +851,8 @@
       }
     ],
     "image": {
-      "src": "/items/zaponki-kenzo-tyubik-kisti/1.jpg",
-      "alt": "Запонки Kenzo с мотивом живописи, снимок галереи"
+      "src": "/items/brosh-catherine-popesco/2.jpg",
+      "alt": "Брошь Catherine Popesco с винной эмалью, из архива галереи"
     },
     "group": "Страны и детали",
     "publishedAt": "2026-12-31"
@@ -859,8 +911,8 @@
       }
     ],
     "image": {
-      "src": "/items/brosh-kameya-perlamutr-profil/1.jpg",
-      "alt": "Брошь с перламутровой камеей, снимок галереи"
+      "src": "/items/kolco-keramika-rozovye-cvety/3.jpg",
+      "alt": "Японское кольцо с розовыми керамическими цветами, снимок галереи"
     },
     "group": "Страны и детали",
     "publishedAt": "2026-12-31"
@@ -918,7 +970,11 @@
       }
     ],
     "group": "Гид покупателя",
-    "publishedAt": "2026-12-31"
+    "publishedAt": "2026-12-31",
+    "image": {
+      "src": "/items/shkatulka-lamart-satsuma/2.jpg",
+      "alt": "Круглая керамическая шкатулка с цветочным узором на крышке"
+    }
   },
   {
     "slug": "vintazhnye-podarki-dlya-muzhchin",
@@ -1033,7 +1089,11 @@
       }
     ],
     "group": "Гид покупателя",
-    "publishedAt": "2026-12-31"
+    "publishedAt": "2026-12-31",
+    "image": {
+      "src": "/items/vaza-bavaria-farfor/2.jpg",
+      "alt": "Кремовая ваза с крышкой и цветочным рисунком"
+    }
   },
   {
     "slug": "kak-khranit-vintazhnuyu-odezhdu-doma",
@@ -1094,7 +1154,11 @@
       }
     ],
     "group": "Гид покупателя",
-    "publishedAt": "2026-12-31"
+    "publishedAt": "2026-12-31",
+    "image": {
+      "src": "/items/zhaket-tvid-kamanta-loro-piana/2.jpg",
+      "alt": "Твидовый жакет на вешалке в зале галереи"
+    }
   },
   {
     "slug": "kak-ukhazhivat-za-vintazhnoy-sumkoy-i-furnituroy",
@@ -1149,7 +1213,11 @@
       }
     ],
     "group": "Гид покупателя",
-    "publishedAt": "2026-12-31"
+    "publishedAt": "2026-12-31",
+    "image": {
+      "src": "/items/sumochka-biser-serebristaya/4.jpg",
+      "alt": "Раскрытая бисерная сумочка с кремовой подкладкой и застёжкой"
+    }
   },
   {
     "slug": "kak-sobrat-sovremennyy-obraz-s-vintazhnoy-veshchyu",
@@ -1204,7 +1272,11 @@
       }
     ],
     "group": "Гид покупателя",
-    "publishedAt": "2026-12-31"
+    "publishedAt": "2026-12-31",
+    "image": {
+      "src": "/items/sharf-etro-shelk-peysli/3.jpg",
+      "alt": "Шёлковый шарф с серо-бежевым рисунком пейсли, крупный план"
+    }
   },
   {
     "slug": "kak-vybrat-vintazhnuyu-veshch-dlya-kapsulnogo-garderoba",
@@ -1259,7 +1331,11 @@
       }
     ],
     "group": "Гид покупателя",
-    "publishedAt": "2026-12-31"
+    "publishedAt": "2026-12-31",
+    "image": {
+      "src": "/items/zhilet-siniy-tonkaya-poloska/1.jpg",
+      "alt": "Тёмно-синий жилет с тонкой полоской на коричневом фоне"
+    }
   },
   {
     "slug": "italyanskie-ukrasheniya-mikromozaika",
@@ -1373,8 +1449,8 @@
       }
     ],
     "image": {
-      "src": "/items/zaponki-kluazone-cvety/2.jpg",
-      "alt": "Запонки с цветочным рисунком клуазоне, снимок галереи"
+      "src": "/items/zaponki-kluazone-cvety/3.jpg",
+      "alt": "Две запонки с цветочным рисунком клуазоне, снимок галереи"
     },
     "group": "Страны и детали",
     "publishedAt": "2026-12-31"
