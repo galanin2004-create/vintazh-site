@@ -2,6 +2,7 @@ import Link from "next/link";
 import { asset } from "@/lib/asset";
 import { brand, contacts, nav } from "@/lib/brand";
 import { seller } from "@/lib/legal";
+import { AnalyticsSettingsButton } from "./Metrika";
 
 export default function Footer() {
   const year = 2026;
@@ -52,6 +53,7 @@ export default function Footer() {
           <span className="footer__legal">
             <Link href="/oferta">Оферта</Link>
             <Link href="/privacy">Персональные данные</Link>
+            <AnalyticsSettingsButton />
             <span>
               {seller.name}, ИНН {seller.inn}
             </span>

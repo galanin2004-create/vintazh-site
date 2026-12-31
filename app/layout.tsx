@@ -4,6 +4,10 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CursorGlow from "@/components/ui/CursorGlow";
 import Metrika from "@/components/Metrika";
+import { publicAnalyticsPaths } from "@/lib/analytics";
+import { items } from "@/data/items";
+import { collections } from "@/lib/collections";
+import { journalArticles } from "@/lib/journal";
 import AvailabilityProvider from "@/components/AvailabilityProvider";
 import { brand, contacts } from "@/lib/brand";
 import { SITE, canonicalUrl, publicAssetUrl } from "@/lib/site";
@@ -80,7 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           К содержанию
         </a>
         <CursorGlow />
-        <Metrika />
+        <Metrika publicPaths={publicAnalyticsPaths(items.map(({ slug }) => slug), collections.map(({ slug }) => slug), journalArticles.map(({ slug }) => slug))} />
         <AvailabilityProvider>
           <Header />
           <main id="main">{children}</main>

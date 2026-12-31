@@ -1548,3 +1548,54 @@ a.contactRow:hover .contactRow__value {
   flex-wrap: wrap;
   gap: 6px 18px;
 }
+
+/* Optional analytics: equal choices; unchecked is off. */
+.analytics-choice {
+  position: fixed;
+  inset: auto var(--gutter) max(16px, env(safe-area-inset-bottom)) var(--gutter);
+  z-index: 20;
+  max-width: 860px;
+  margin-inline: auto;
+  border: var(--rule);
+  background: var(--paper);
+  box-shadow: 0 6px 24px rgba(22, 19, 15, 0.12);
+  padding: clamp(14px, 2.5vw, 24px);
+  display: grid;
+  gap: 12px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.analytics-choice p { margin: 0 0 6px; }
+.analytics-choice__title { font-weight: 600; }
+.analytics-choice a { text-decoration: underline; }
+.analytics-choice__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.analytics-choice__button {
+  flex: 1 1 130px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.analytics-choice__button:hover { background: var(--linen); }
+.analytics-choice__button:focus-visible, .footer__analytics:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+.footer__analytics {
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (max-width: 520px) {
+  .analytics-choice { inset-inline: 12px; }
+  .analytics-choice__actions { flex-wrap: nowrap; }
+  .analytics-choice__button { flex-basis: 0; min-width: 0; }
+}

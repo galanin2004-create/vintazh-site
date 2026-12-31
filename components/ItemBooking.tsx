@@ -81,9 +81,10 @@ export function ItemActions({ item }: { item: Item }) {
 
       {state === "free" && payable && (
         <>
-          <Link className="btn btn--primary" href={`/order?item=${item.slug}`}>
+          {/* A full document navigation keeps the optional public SDK out of checkout. */}
+          <a className="btn btn--primary" href={`/order/?item=${item.slug}`}>
             {pay ? CTA : CTA_HOLD}
-          </Link>
+          </a>
           <a className="btn btn--ghost" href={ask} target="_blank" rel="noreferrer">
             {CTA_SECOND}
           </a>

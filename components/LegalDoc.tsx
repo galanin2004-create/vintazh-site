@@ -51,11 +51,13 @@ export default function LegalDoc({
   title,
   lede,
   sections,
+  revision = legalDate,
 }: {
   crumb: string;
   title: string;
   lede: string;
   sections: Section[];
+  revision?: string;
 }) {
   return (
     <div className="shell">
@@ -66,7 +68,7 @@ export default function LegalDoc({
       </nav>
 
       <div className="pageHead">
-        <p className="rubric">Документы · редакция от {legalDate}</p>
+        <p className="rubric">Документы · редакция от {revision}</p>
         <h1>{title}</h1>
         <p className="lede">{lede}</p>
         {sellerMissing.length > 0 && (

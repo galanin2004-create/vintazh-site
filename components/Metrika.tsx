@@ -1,50 +1,86 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { CHOICE_EVENT, createPublicAnalytics, type ConsentChoice } from "@/lib/analytics";
 import { YM_ID } from "@/lib/metrika";
 
-/**
- * Код счётчика Метрики. Сайт статический, но переходы между страницами —
- * клиентские, без перезагрузки, поэтому просмотр отправляем сами на смене
- * адреса. Вебвизор выключен: он записывает поля формы заказа с телефоном
- * и адресом.
- */
-export default function Metrika() {
+/** The only entry point to optional analytics. Nothing is rendered/loaded on SSR. */
+export default function Metrika({ publicPaths }: { publicPaths: readonly string[] }) {
   const pathname = usePathname();
-  const first = useRef(true);
+  const runtime = useRef<ReturnType<typeof createPublicAnalytics> | null>(null);
+  const [choice, setChoice] = useState<ConsentChoice>(null);
+  const [ready, setReady] = useState(false);
+  const [opened, setOpened] = useState(false);
+  const [eligible, setEligible] = useState(false);
+  const [storageFailed, setStorageFailed] = useState(false);
 
   useEffect(() => {
     if (!YM_ID) return;
-    if (first.current) {
-      first.current = false; // первый просмотр отправляет init
-      return;
-    }
-    const ym = (window as unknown as { ym?: (...a: unknown[]) => void }).ym;
-    ym?.(YM_ID, "hit", window.location.href, { referer: document.referrer });
+    const controller = createPublicAnalytics(window, document, YM_ID, publicPaths, (next, failed) => {
+      setChoice(next);
+      setStorageFailed(Boolean(failed));
+    });
+    runtime.current = controller;
+    setEligible(controller.eligible());
+    setReady(true);
+    const refreshEligibility = () => setEligible(controller.eligible());
+    const open = () => { setOpened(true); refreshEligibility(); };
+    window.addEventListener(CHOICE_EVENT, open);
+    window.addEventListener("popstate", refreshEligibility);
+    window.addEventListener("hashchange", refreshEligibility);
+    window.addEventListener("vintazh:urlchange", refreshEligibility);
+    return () => {
+      window.removeEventListener(CHOICE_EVENT, open);
+      window.removeEventListener("popstate", refreshEligibility);
+      window.removeEventListener("hashchange", refreshEligibility);
+      window.removeEventListener("vintazh:urlchange", refreshEligibility);
+      controller.dispose();
+      runtime.current = null;
+    };
+  }, [publicPaths]);
+
+  useEffect(() => {
+    runtime.current?.routeChanged();
+    setEligible(runtime.current?.eligible() ?? false);
   }, [pathname]);
 
-  if (!YM_ID) return null;
+  if (!YM_ID || !ready || (!opened && !storageFailed && (choice !== null || !eligible))) return null;
 
-  const code = `
-(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
-k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
-ym(${YM_ID},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false});`;
+  function choose(next: Exclude<ConsentChoice, null>) {
+    const saved = runtime.current?.choose(next);
+    setEligible(runtime.current?.eligible() ?? false);
+    setOpened(!saved);
+  }
 
   return (
-    <>
-      <script dangerouslySetInnerHTML={{ __html: code }} />
-      <noscript>
-        <div>
-          <img
-            src={`https://mc.yandex.ru/watch/${YM_ID}`}
-            style={{ position: "absolute", left: "-9999px" }}
-            alt=""
-          />
-        </div>
-      </noscript>
-    </>
+    <aside className="analytics-choice" role="region" aria-label="Настройки статистики посещений">
+      <div>
+        <p className="analytics-choice__title">Статистика посещений — по вашему выбору</p>
+        <p>
+          С вашего разрешения Яндекс Метрика помогает нам понять, какие общедоступные
+          страницы интересны посетителям. Используются cookie и сведения об устройстве
+          и посещениях. Не передаём данные формы заказа и не включаем запись сессий.
+          Отказ не влияет на покупки. Измените выбор внизу любой страницы.
+          {" "}<a href="/privacy/">Подробнее в политике</a>.
+        </p>
+        {storageFailed && <p role="status">Не удалось сохранить выбор в браузере. Статистика отключена в этой вкладке.</p>}
+        {opened && <p>Текущий выбор: {choice === "allowed" ? "разрешено" : choice === "denied" ? "отклонено" : "не задано"}.</p>}
+        {opened && !eligible && <p>На этой странице статистика не собирается. При разрешении сбор возможен после открытия новой общедоступной страницы без параметров адреса.</p>}
+      </div>
+      <div className="analytics-choice__actions">
+        <button type="button" className="analytics-choice__button" onClick={() => choose("allowed")}>Разрешить</button>
+        <button type="button" className="analytics-choice__button" onClick={() => choose("denied")}>Отказаться</button>
+      </div>
+    </aside>
+  );
+}
+
+export function AnalyticsSettingsButton() {
+  if (!YM_ID) return null;
+  return (
+    <button type="button" className="footer__analytics" onClick={() => window.dispatchEvent(new Event(CHOICE_EVENT))}>
+      Настройки статистики
+    </button>
   );
 }
