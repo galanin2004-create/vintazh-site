@@ -29,16 +29,16 @@ export default function HomePage() {
           <div className="hero__inner">
             <div className="hero__body">
               <p className="rubric">
-                {brand.city} · галерея винтажа · {inStock} {plural(inStock)} в наличии
+                Интернет-галерея · доставка по России · {inStock} {plural(inStock)} в наличии
               </p>
               <h1>Галерея, а не магазин</h1>
-              <p className="hero__formula">{brand.formula} Галерея во Владимире, {contacts.address}.</p>
+              <p className="hero__formula">{brand.formula} Выбирайте онлайн с отправкой по России. Посмотреть вещи вживую можно во Владимире, {contacts.address}.</p>
               <div className="hero__actions">
                 <Link href="/catalog" className="btn btn--primary">
                   Смотреть вещи
                 </Link>
                 <Link href="/visit" className="link">
-                  Как проходит визит
+                  Визит и покупка
                   <ArrowRight className="link__arrow" />
                 </Link>
               </div>

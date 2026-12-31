@@ -3,7 +3,7 @@ import { items } from "@/data/items";
 import { canonicalUrl } from "@/lib/site";
 import { isSold } from "@/lib/sold";
 import { collections } from "@/lib/collections";
-import { journalArticles } from "@/lib/journal";
+import { journalArticles, journalDate } from "@/lib/journal";
 
 /* Нужно для статической сборки (output: export). */
 export const dynamic = "force-static";
@@ -23,6 +23,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const groups = collections.map(({ slug }) => ({ url: canonicalUrl(`/collections/${slug}`), changeFrequency: "weekly" as const, priority: 0.8 }));
-  const articles = journalArticles.map(({ slug }) => ({ url: canonicalUrl(`/journal/${slug}`), lastModified: "2026-12-31", changeFrequency: "monthly" as const, priority: 0.7 }));
+  const articles = journalArticles.map((article) => ({ url: canonicalUrl(`/journal/${article.slug}`), lastModified: journalDate(article), changeFrequency: "monthly" as const, priority: 0.7 }));
   return [...pages, ...groups, ...articles, ...cards];
 }

@@ -28,14 +28,15 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: `${brand.full} — винтажная одежда во Владимире`,
+    default: `${brand.full} — винтаж с доставкой по России`,
     template: `%s · ${brand.name}`,
   },
-  description: "Галерея винтажной одежды, украшений, сумок и предметов интерьера во Владимире. Вещи в единственном экземпляре, фотографии, состав, цены и доставка по России.",
+  description: "Интернет-магазин винтажной одежды, украшений, сумок и предметов интерьера с отправкой по России. Вещи в единственном экземпляре. Галерея во Владимире.",
   keywords: [
     "винтаж",
     "винтажная одежда",
     "Владимир",
+    "винтаж с доставкой по России",
     "галерея винтажа",
     "одежда в единственном экземпляре",
   ],
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ru_RU",
     siteName: brand.full,
-    title: `${brand.full} — винтажная одежда во Владимире`,
+    title: `${brand.full} — винтаж с доставкой по России`,
     description: brand.formula,
   },
   icons: { icon: "/logo-source.jpg" },
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       addressCountry: "RU",
     },
     openingHours: contacts.openingHours,
+    areaServed: { "@type": "Country", name: "Россия" },
     hasMap: contacts.mapHref,
     sameAs: [contacts.vkHref, contacts.telegramHref, contacts.mapHref],
   };

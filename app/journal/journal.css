@@ -1,6 +1,6 @@
 .journalGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); }
 .journalCard { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding-bottom: 24px; border-bottom: var(--rule); min-width: 0; }
-.journalCard h2 { font-size: clamp(25px, 2.4vw, 34px); }
+.journalCard h3 { font-size: clamp(25px, 2.4vw, 34px); }
 .journalCard .link { margin-top: auto; }
 .journalCard__visual { display: grid; place-items: center; aspect-ratio: 4 / 3; width: 100%; background: #e9e1d5; overflow: hidden; }
 .journalCard__visual img { width: 100%; height: 100%; object-fit: contain; }
@@ -18,3 +18,7 @@
 .journalExamples { display: grid; gap: 12px; padding-left: 20px; }
 .journalLinks { display: flex; align-items: flex-start; flex-direction: column; gap: 16px; margin-top: 12px; }
 @media (max-width: 800px) { .journalGrid { grid-template-columns: 1fr; } }
+
+.journalGroup { scroll-margin-top: 100px; }
+.journalGroup > h2 { margin-bottom: 24px; }
+.journalCard--text { border-top: 1px solid var(--gold); padding-top: 22px; background: transparent; }

@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!collection) return { title: "Подборка не найдена" };
   const url = canonicalUrl(`/collections/${slug}`);
   return {
-    title: `${collection.title} во Владимире`,
+    title: `${collection.title} с доставкой по России`,
     description: collection.description,
     alternates: { canonical: url },
     openGraph: { url, title: `${collection.title} — Галерея Галаниной`, description: collection.description },
@@ -38,7 +38,7 @@ export default async function CollectionPage({ params }: Params) {
           <span>{collection.title}</span>
         </nav>
         <div className="pageHead" style={{ borderBottom: 0 }}>
-          <p className="rubric">Подборка · Владимир</p>
+          <p className="rubric">Подборка · Интернет-галерея</p>
           <h1>{collection.title}</h1>
           <p className="lede">{collection.description}</p>
           <p className="text">{selected.length ? `${selected.length} ${plural(selected.length)} в витрине. Наличие уточняется при выборе.` : "Сейчас в этой подборке нет доступных вещей. Можно посмотреть весь каталог или спросить о новом поступлении."}</p>

@@ -1,3 +1,5 @@
+import nextArticles from "@/data/journal-next.json";
+
 /** Original editorial guides; never promise current stock or unverified vintage attributes. */
 export type JournalArticle = {
   slug: string;
@@ -5,6 +7,8 @@ export type JournalArticle = {
   seoTitle: string;
   description: string;
   category: string;
+  group?: string;
+  publishedAt?: string;
   intro: string;
   image?: { src: string; alt: string };
   sections: { title: string; paragraphs: string[] }[];
@@ -12,7 +16,7 @@ export type JournalArticle = {
   links: { href: string; label: string }[];
 };
 
-export const journalArticles: JournalArticle[] = [
+const firstArticles: JournalArticle[] = [
   {
     slug: "gde-kupit-vintazh-vo-vladimire",
     title: "Винтажная галерея во Владимире: что посмотреть и как выбрать вещь",
@@ -65,4 +69,12 @@ export const journalArticles: JournalArticle[] = [
   },
 ];
 
+export const journalArticles: JournalArticle[] = [...firstArticles, ...nextArticles];
+export const journalGroups = ["Гид покупателя", "Выбор вещей", "Страны и детали", "Галерея"] as const;
+export function journalGroup(article: JournalArticle) {
+  return article.group ?? (article.slug === "gde-kupit-vintazh-vo-vladimire" ? "Галерея" : "Выбор вещей");
+}
+export function journalDate(article: JournalArticle) {
+  return article.publishedAt ?? "2026-12-31";
+}
 export const journalBySlug = (slug: string) => journalArticles.find((entry) => entry.slug === slug);
